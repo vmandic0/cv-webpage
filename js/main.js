@@ -50,6 +50,7 @@
       'exp.a.role': 'IT team member — Google Developer Group on Campus Belgrade',
       'exp.a.desc': 'Backend development on the HackathonLive app',
       'exp.b.role': 'IT team member — FON Student Investment Club',
+      'exp.b.desc': 'Currently taking part in a six-month portfolio management competition.',
       'skills.title': 'Skills', 'skills.lang': 'Languages', 'skills.fw': 'Frameworks', 'skills.data': 'Data',
       'skills.tools': 'Tools', 'skills.other': 'Other',
       'edu.title': 'Education & Certificates',
@@ -64,6 +65,7 @@
       'cert.cam': 'First Certificate, C1, Grade A', 'cert.elab': 'Bootcamp 2026 (FON / ELAB)',
       'cert.view': 'View certificate ↗',
       'cert.cam.alt': 'Cambridge English First Certificate, C1, Grade A',
+      'cert.cam.open': 'Open Cambridge certificate', 'cert.elab.open': 'Open ELAB certificate',
       'cert.elab.alt': 'ELAB Blockchain bootcamp certificate, 2026',
       'contact.title': 'Contact', 'contact.text': 'Looking for an internship or junior developer role. Get in touch.',
       'contact.email': 'Email', 'contact.phone': 'Phone'
@@ -109,6 +111,7 @@
       'exp.a.role': 'Član IT tima — Google Developer Group on Campus Belgrade',
       'exp.a.desc': 'Backend razvoj aplikacije HackathonLive',
       'exp.b.role': 'Član IT tima — Investicioni klub studenata FON-a',
+      'exp.b.desc': 'Trenutno učestvujem u šestomesečnom takmičenju u upravljanju portfoliom.',
       'skills.title': 'Veštine', 'skills.lang': 'Programski jezici', 'skills.fw': 'Framework-ovi', 'skills.data': 'Podaci',
       'skills.tools': 'Alati', 'skills.other': 'Ostalo',
       'edu.title': 'Obrazovanje i sertifikati',
@@ -123,7 +126,8 @@
       'cert.cam': 'First Certificate, C1, ocena A', 'cert.elab': 'Bootcamp 2026 (FON / ELAB)',
       'cert.view': 'Prikaži sertifikat ↗',
       'cert.cam.alt': 'Cambridge English First Certificate, C1, ocena A',
-      'cert.elab.alt': 'Sertifikat ELAB Blockchain bootcamp, 2026',
+      'cert.cam.open': 'Otvori Cambridge sertifikat', 'cert.elab.open': 'Otvori ELAB sertifikat',
+      'cert.elab.alt': 'ELAB Blockchain bootcamp sertifikat, 2026',
       'contact.title': 'Kontakt', 'contact.text': 'Tražim praksu ili junior poziciju. Javite se.',
       'contact.email': 'Mejl', 'contact.phone': 'Telefon'
     }
