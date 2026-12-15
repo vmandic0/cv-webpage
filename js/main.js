@@ -13,11 +13,11 @@
       'skip': 'Skip to content',
       'nav.about': 'About', 'nav.projects': 'Projects', 'nav.experience': 'Experience',
       'nav.skills': 'Skills', 'nav.education': 'Education', 'nav.contact': 'Contact',
-      'aria.lang': 'Switch language to Serbian', 'aria.theme': 'Switch theme', 'aria.close': 'Close',
+      'aria.lang': 'Switch language to Serbian', 'aria.theme': 'Switch theme', 'aria.close': 'Close', 'aria.menu': 'Open menu',
       'hero.alt': 'Portrait of Vuk Mandić',
       'hero.role': 'Computer Science student · Full-stack developer',
       'hero.pitch': 'I build complete web applications, from database and API design to deployment.',
-      'hero.projects': 'Projects', 'hero.cvEn': 'Download CV (EN)', 'hero.cvSr': 'Download CV (SR)',
+      'hero.projects': 'Projects', 'hero.cvEn': '<span class="dl">Download </span>CV (EN)', 'hero.cvSr': '<span class="dl">Download </span>CV (SR)',
       'about.title': 'About',
       'about.text': 'Information Systems and IT student at FON, University of Belgrade, focused on building complete web applications, from database and API design to deployment. I developed a personal finance platform (Laravel, React, PostgreSQL, Docker) well beyond its course requirements, built backend features for GDGoC’s HackathonLive app and shipped an online multiplayer game in a 48-hour game jam. I use AI coding tools (Claude Code, GitHub Copilot) as part of my workflow. Looking for an internship or junior developer role.',
       'about.f1': 'Full-stack web apps, end to end', 'about.f2': 'Backend, APIs and databases',
@@ -74,11 +74,11 @@
       'skip': 'Preskoči na sadržaj',
       'nav.about': 'O meni', 'nav.projects': 'Projekti', 'nav.experience': 'Iskustvo',
       'nav.skills': 'Veštine', 'nav.education': 'Obrazovanje', 'nav.contact': 'Kontakt',
-      'aria.lang': 'Promeni jezik na engleski', 'aria.theme': 'Promeni temu', 'aria.close': 'Zatvori',
+      'aria.lang': 'Promeni jezik na engleski', 'aria.theme': 'Promeni temu', 'aria.close': 'Zatvori', 'aria.menu': 'Otvori meni',
       'hero.alt': 'Portret Vuka Mandića',
       'hero.role': 'Student informacionih tehnologija · Full-stack developer',
       'hero.pitch': 'Pravim kompletne web aplikacije, od dizajna baze podataka i API-ja do deploy-a.',
-      'hero.projects': 'Projekti', 'hero.cvEn': 'Preuzmi CV (EN)', 'hero.cvSr': 'Preuzmi CV (SR)',
+      'hero.projects': 'Projekti', 'hero.cvEn': '<span class="dl">Preuzmi </span>CV (EN)', 'hero.cvSr': '<span class="dl">Preuzmi </span>CV (SR)',
       'about.title': 'O meni',
       'about.text': 'Student Informacionih sistema i tehnologija na FON-u, Univerzitet u Beogradu, fokusiran na izradu kompletnih web aplikacija, od baze podataka i API-ja do deploy-a. Aplikaciju za lične finansije (Laravel, React, PostgreSQL, Docker) razvio sam znatno iznad zahteva predmeta, radio sam backend funkcionalnosti za GDGoC aplikaciju HackathonLive i u 48 sati napravio online multiplayer igru na game jamu. U radu koristim AI alate za programiranje (Claude Code, GitHub Copilot). Tražim praksu ili junior poziciju.',
       'about.f1': 'Full-stack web aplikacije, od početka do kraja', 'about.f2': 'Backend, API-ji i baze podataka',
@@ -168,6 +168,7 @@
     });
     langBtn.textContent = lang === 'en' ? 'SR' : 'EN';
     updateThemeLabel();
+    if (menuBtn) setMenu(menuBtn.getAttribute('aria-expanded') === 'true');
   }
 
   langBtn.addEventListener('click', function () {
@@ -190,9 +191,30 @@
   });
   syncThemeColor();
 
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.getElementById('menu-toggle');
+  var nav = document.getElementById('site-nav');
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+    var k = open ? 'aria.close' : 'aria.menu';
+    menuBtn.setAttribute('aria-label', t(k));
+  }
+  menuBtn.addEventListener('click', function () {
+    setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+  });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+      setMenu(false); menuBtn.focus();
+    }
+  });
+  window.matchMedia('(min-width:761px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
+
   /* ---------- lightbox (certificates) ---------- */
-  function openLightbox(src, alt) {
+  function openLightbox(src, alt, w, h) {
     lastFocus = document.activeElement;
+    if (w && h) { lightboxImg.width = w; lightboxImg.height = h; }
     lightboxImg.src = src;
     lightboxImg.alt = alt || '';
     lightbox.hidden = false;
@@ -208,7 +230,7 @@
   }
   document.querySelectorAll('.cert-card[data-cert-src]').forEach(function (card) {
     card.addEventListener('click', function () {
-      openLightbox(card.dataset.certSrc, card.getAttribute('data-alt'));
+      openLightbox(card.dataset.certSrc, card.getAttribute('data-alt'), card.dataset.w, card.dataset.h);
     });
   });
   lightbox.addEventListener('click', function (e) {
