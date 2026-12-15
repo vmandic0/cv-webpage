@@ -103,6 +103,7 @@ h1,h2,h3,p{margin:0}
 .points li{position:relative;padding-left:1.1rem}
 .points li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .note{font-size:.85rem;color:var(--muted)}
+.note-small{font-size:.8rem;margin-top:-.4rem}
 .note-box{border-left:3px solid var(--accent);background:var(--surface-2);padding:.6rem .9rem;border-radius:0 8px 8px 0;color:var(--text)}
 .demo{border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
 .demo summary{cursor:pointer;padding:.6rem .9rem;font-weight:600;font-size:.9rem;list-style:none;display:flex;justify-content:space-between;border-radius:10px}
